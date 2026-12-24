@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>برنامه تمرینی خانگی | ماه اول</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- هدر -->
+<header class="app-header">
+  <div class="logo">💪 برنامه تمرینی خانگی</div>
+  <p class="subtitle">سطح مبتدی تا متوسط | دو جلسه در هفته</p>
+</header>
+
+<!-- جمله انگیزشی -->
+<div class="quote-box" id="quoteBox">
+  <span id="quoteText">هر روزی که تمرین می‌کنی، یک قدم به نسخه‌ی بهتر خودت نزدیک‌تر می‌شوی.</span>
+</div>
+
+<!-- صفحه اصلی: انتخاب ماه -->
+<section id="homeScreen">
+  <h2 class="section-title">ماه‌های برنامه</h2>
+
+  <button class="month-card" id="month1Btn">
+    <div class="month-icon">🗓️</div>
+    <div class="month-info">
+      <h3>ماه اول</h3>
+      <p>هفته ۱ تا ۴ — یادگیری فرم صحیح حرکات</p>
+    </div>
+    <span class="arrow">‹</span>
+  </button>
+
+  <div class="month-card locked">
+    <div class="month-icon">🔒</div>
+    <div class="month-info">
+      <h3>ماه دوم</h3>
+      <p>هفته ۵ تا ۸ — به‌تدریج به تعداد ست‌ها برس</p>
+    </div>
+  </div>
+
+  <div class="month-card locked">
+    <div class="month-icon">🔒</div>
+    <div class="month-info">
+      <h3>ماه سوم</h3>
+      <p>هفته ۹ تا ۱۲ — افزایش مقاومت تدریجی</p>
+    </div>
+  </div>
+
+  <div class="tips-card">
+    <h4>🏠 تجهیزات موردنیاز</h4>
+    <ul>
+      <li>دو دمبل ۱.۵ کیلویی</li>
+      <li>دو دمبل ۳ کیلویی</li>
+      <li>زیرانداز</li>
+      <li>یک صندلی یا مبل محکم</li>
+    </ul>
+  </div>
+</section>
+
+<!-- صفحه ماه اول: لیست روزها -->
+<section id="monthScreen" class="hidden">
+  <button class="back-btn" id="backToHome">→ بازگشت</button>
+  <h2 class="section-title">ماه اول — روزهای تمرین</h2>
+
+  <div class="days-list" id="daysList"></div>
+
+  <div class="warmup-card">
+    <h4>🔥 گرم کردن پیش از هر جلسه (۷ دقیقه)</h4>
+    <div id="warmupList"></div>
+    <p class="note">گرم کردن نباید باعث خستگی شود؛ هدف فقط آماده کردن بدن است.</p>
+  </div>
+</section>
+
+<!-- صفحه روز: تمرین روز -->
+<section id="dayScreen" class="hidden">
+  <button class="back-btn" id="backToMonth">→ بازگشت به روزها</button>
+  <h2 class="section-title" id="dayTitle"></h2>
+  <p class="day-subtitle" id="daySubtitle"></p>
+
+  <div class="exercise-list" id="exerciseList"></div>
+
+  <div class="rest-card">
+    <h4>⏱️ استراحت و شدت</h4>
+    <ul>
+      <li>استراحت بین ست‌ها: ۶۰ تا ۹۰ ثانیه</li>
+      <li>در پایان هر ست هنوز ۲ تا ۳ تکرار دیگر باید ممکن باشد</li>
+      <li>زمان تقریبی هر جلسه: ۴۰ تا ۶۰ دقیقه</li>
+    </ul>
+  </div>
+
+  <div class="cooldown-card">
+    <h4>🧊 سرد کردن پس از تمرین</h4>
+    <p>حدود ۳ تا ۵ دقیقه راه رفتن آرام و سپس کشش ملایم (هر کشش ۱۵ تا ۲۰ ثانیه).</p>
+  </div>
+</section>
+
+<!-- دکمه نصب روی گوشی -->
+<button id="installBtn" class="install-btn hidden">📲 نصب روی گوشی</button>
+
+<!-- فوتر -->
+<footer class="app-footer">
+  <p>برای تغییرات بدنی عجله نکن؛ <b>استمرار</b> مهم‌تر از تمرین سنگین است. ❤️</p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

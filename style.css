@@ -1,0 +1,291 @@
+/* ===== تنظیمات پایه ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --card2: #273449;
+  --accent: #22c55e;
+  --accent2: #38bdf8;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --radius: 16px;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+body {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 16px 16px 40px;
+  min-height: 100vh;
+}
+
+.hidden { display: none !important; }
+
+/* ===== هدر ===== */
+.app-header {
+  text-align: center;
+  padding: 18px 10px 10px;
+}
+.app-header .logo {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.app-header .subtitle {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* ===== جمله انگیزشی ===== */
+.quote-box {
+  background: linear-gradient(135deg, #14532d, #0f172a);
+  border: 1px solid #166534;
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  text-align: center;
+  font-size: 14.5px;
+  color: #bbf7d0;
+  margin: 12px 0 20px;
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== عناوین ===== */
+.section-title {
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 14px;
+  color: var(--accent2);
+}
+
+/* ===== کارت ماه ===== */
+.month-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  padding: 16px 14px;
+  margin-bottom: 12px;
+  color: var(--text);
+  text-align: right;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
+  font-family: inherit;
+}
+.month-card:active { transform: scale(.98); }
+.month-card .month-icon { font-size: 30px; }
+.month-card .month-info { flex: 1; }
+.month-card .month-info h3 { font-size: 17px; font-weight: 800; }
+.month-card .month-info p { font-size: 13px; color: var(--muted); }
+.month-card .arrow { font-size: 26px; color: var(--accent); }
+.month-card.locked { opacity: .55; cursor: default; }
+.month-card.locked:active { transform: none; }
+#month1Btn { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(34,197,94,.3); }
+
+/* ===== کارت نکات ===== */
+.tips-card, .warmup-card, .rest-card, .cooldown-card {
+  background: var(--card2);
+  border-radius: var(--radius);
+  padding: 14px;
+  margin-top: 16px;
+  border: 1px solid #334155;
+}
+.tips-card h4, .warmup-card h4, .rest-card h4, .cooldown-card h4 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: #fde68a;
+}
+.tips-card ul, .warmup-card ul, .rest-card ul {
+  padding-right: 20px;
+  font-size: 14px;
+  color: #cbd5e1;
+}
+.cooldown-card p, .note { font-size: 13.5px; color: var(--muted); }
+
+/* ===== دکمه بازگشت ===== */
+.back-btn {
+  background: transparent;
+  border: 1px solid #475569;
+  color: var(--accent2);
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 14px;
+  margin-bottom: 16px;
+  cursor: pointer;
+}
+.back-btn:active { background: #1e293b; }
+
+/* ===== لیست روزها ===== */
+.days-list { display: grid; gap: 12px; }
+.day-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  padding: 14px;
+  color: var(--text);
+  text-align: right;
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform .15s, border-color .15s;
+}
+.day-card:active { transform: scale(.98); border-color: var(--accent2); }
+.day-num {
+  background: var(--accent2);
+  color: #082f49;
+  font-weight: 800;
+  border-radius: 12px;
+  min-width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.2;
+}
+.day-card .day-info { flex: 1; }
+.day-card .day-info h3 { font-size: 16px; font-weight: 800; }
+.day-card .day-info p { font-size: 12.5px; color: var(--muted); }
+.day-card .arrow { font-size: 24px; color: var(--accent); }
+
+/* ===== صفحه روز ===== */
+.day-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  margin: -6px 0 16px;
+}
+.exercise-list { display: grid; gap: 14px; }
+
+.exercise-card {
+  background: var(--card);
+  border: 1px solid #334155;
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.exercise-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+}
+.exercise-index {
+  background: var(--accent);
+  color: #052e16;
+  font-weight: 800;
+  border-radius: 50%;
+  width: 30px; height: 30px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.exercise-head .ex-name { flex: 1; font-size: 15.5px; font-weight: 800; }
+.exercise-head .ex-sets {
+  background: #334155;
+  border-radius: 20px;
+  font-size: 12px;
+  padding: 4px 10px;
+  color: #e2e8f0;
+  white-space: nowrap;
+}
+.exercise-note {
+  font-size: 13px;
+  color: var(--muted);
+  padding: 0 14px 10px;
+}
+.video-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.video-wrap iframe,
+.video-wrap video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: contain;
+  background: #000;
+}
+.video-link {
+  display: block;
+  text-align: center;
+  font-size: 13px;
+  color: var(--accent2);
+  padding: 9px;
+  text-decoration: none;
+  background: #0b1220;
+  border-top: 1px solid #1f2937;
+}
+.video-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--muted);
+  font-size: 13.5px;
+  padding: 10px;
+  text-align: center;
+}
+
+/* ===== دکمه نصب ===== */
+.install-btn {
+  position: fixed;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(528px, calc(100% - 32px));
+  background: var(--accent);
+  color: #052e16;
+  border: none;
+  border-radius: 30px;
+  padding: 14px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: 0 6px 20px rgba(34, 197, 94, .35);
+}
+.install-btn:active { transform: translateX(-50%) scale(.98); }
+
+/* ===== فوتر ===== */
+.app-footer {
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid #1e293b;
+}
+.app-footer b { color: var(--accent); }
+
+/* ===== ریسپانسیو ===== */
+@media (max-width: 380px) {
+  body { font-size: 15px; padding: 12px 12px 30px; }
+  .app-header .logo { font-size: 19px; }
+  .exercise-head { flex-wrap: wrap; }
+}
+@media (min-width: 561px) {
+  body { box-shadow: 0 0 40px rgba(0,0,0,.5); border-radius: 20px; }
+}
