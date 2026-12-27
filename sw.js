@@ -1,5 +1,5 @@
 /* Service Worker — کش کردن اسکلیت اپ برای باز شدن سریع و آفلاین */
-const CACHE = "fitness-app-v2";
+const CACHE = "fitness-app-v3";
 const SHELL = [
   "./",
   "index.html",

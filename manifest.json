@@ -1,5 +1,5 @@
 {
-  "name": "برنامه تمرینی خانگی",
+  "name": "برنامه تمرینی خانگی 💕",
   "short_name": "تمرین خانگی",
   "description": "برنامه تمرینی خانگی ۱۲ هفته‌ای با ویدیوی حرکات — ماه اول",
   "lang": "fa",
@@ -8,8 +8,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0f172a",
-  "theme_color": "#0f172a",
+  "background_color": "#fff8f2",
+  "theme_color": "#fff8f2",
   "icons": [
     {
       "src": "icons/icon-192.png",

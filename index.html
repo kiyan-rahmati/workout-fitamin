@@ -3,112 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f172a">
+<meta name="theme-color" content="#fff8f2">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<title>برنامه تمرینی خانگی | ماه اول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;500;700;900&display=swap" rel="stylesheet">
+<title>برنامه تمرینی خانگی 💕</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- هدر -->
-<header class="app-header">
-  <div class="logo">💪 برنامه تمرینی خانگی</div>
-  <p class="subtitle">سطح مبتدی تا متوسط | دو جلسه در هفته</p>
-</header>
+<!-- ===== صفحه خوش‌آمد ===== -->
+<section id="screen-welcome" class="screen welcome">
+  <div class="hearts" aria-hidden="true">
+    <span>💗</span><span>🌸</span><span>✨</span><span>💗</span><span>🎀</span><span>✨</span><span>🌸</span><span>💗</span>
+  </div>
+  <div class="welcome-card neon-frame">
+    <div class="welcome-emoji">🌸</div>
+    <h1 class="rainbow-text">خوش اومدی!</h1>
+    <p class="welcome-sub">اینجا خونه‌ی <b>قوی‌تر شدن</b> توئه 💪<br>آماده‌ای امروز هم بترکونی؟</p>
+    <button id="welcomeBtn" class="btn-neon">شروع کنیم 💕</button>
+    <p class="welcome-note">هر یکشنبه و جمعه، یه قدم کوچیک به سمت بهتر شدن ✨</p>
+  </div>
+</section>
 
-<!-- جمله انگیزشی -->
-<div class="quote-box" id="quoteBox">
-  <span id="quoteText">هر روزی که تمرین می‌کنی، یک قدم به نسخه‌ی بهتر خودت نزدیک‌تر می‌شوی.</span>
+<!-- ===== صفحه اصلی ===== -->
+<section id="screen-home" class="screen hidden">
+  <header class="topbar">
+    <div class="brand">💪 <span>تمرین خانگی</span></div>
+    <button class="btn-warm" data-warmup>🔥 گرم کردن</button>
+  </header>
+
+  <div class="hero">
+    <h2>سلام عزیزم 🌸</h2>
+    <p id="todayLine">—</p>
+    <div class="stat-chips">
+      <div class="chip"><b id="statTotal">۰</b><span>روز تمرین 🔥</span></div>
+      <div class="chip"><b id="statMonth">۰/۰</b><span>جلسات ماه ✅</span></div>
+      <div class="chip"><b id="statStreak">۰</b><span>جلسه پیوسته ⚡</span></div>
+    </div>
+  </div>
+
+  <div class="cal-card neon-frame">
+    <div class="cal-head">
+      <button id="calPrev" class="cal-nav">›</button>
+      <h3 id="calTitle">—</h3>
+      <button id="calNext" class="cal-nav">‹</button>
+    </div>
+    <div class="cal-week"><span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span></div>
+    <div class="cal-grid" id="calGrid"></div>
+    <div class="cal-legend">
+      <span><i class="dot"></i> روز تمرین</span>
+      <span><i class="tick">✓</i> انجام شده</span>
+      <span><i class="today-ring"></i> امروز</span>
+    </div>
+  </div>
+
+  <div class="months" id="monthPanels"></div>
+
+  <button class="btn-stats" id="statsBtn">🏆 خروجی من</button>
+  <button class="btn-warm hidden" id="installBtn" style="width:100%;padding:12px">📲 نصب اپ روی گوشی</button>
+
+  <div class="tips">
+    <details><summary>🧰 وسایل موردنیاز</summary>
+      <ul><li>دو دمبل ۱.۵ کیلویی</li><li>دو دمبل ۳ کیلویی</li><li>زیرانداز ورزشی</li><li>صندلی یا مبل محکم</li></ul>
+    </details>
+    <details><summary>📋 نکات مهم اجرای تمرین</summary>
+      <ul>
+        <li>بین هر ست حدود ۶۰ تا ۹۰ ثانیه استراحت کن؛ اگر لازم بود تا ۱۲۰ ثانیه.</li>
+        <li>حرکات را آرام و کنترل‌شده انجام بده؛ کیفیت مهم‌تر از سرعت است.</li>
+        <li>برای شروع از دمبل سبک استفاده کن. اگر فرم به هم ریخت، وزنه یا تکرار را کم کن.</li>
+        <li>در هیپ تراست و پل باسن، بالای حرکت ۱ تا ۲ ثانیه مکث کن.</li>
+        <li>در لانج، زانو را در راستای پنجه پا نگه دار و ابتدا بدون وزنه تمرین کن.</li>
+        <li>در حرکات شکم، از فشار آوردن به گردن و کمر خودداری کن.</li>
+        <li>اگر انجام تمام ست‌ها در هفته اول سخت بود، از حرکت‌های اضافه‌شده فقط یک ست انجام بده.</li>
+      </ul>
+    </details>
+    <details><summary>📈 برنامه پیشرفت ۱۲ هفته‌ای</summary>
+      <ul>
+        <li><b>هفته ۱ و ۲:</b> یادگیری فرم صحیح و عادت کردن بدن به تمرین.</li>
+        <li><b>هفته ۳ و ۴:</b> به‌تدریج به تعداد ست‌های مشخص‌شده برس و روی اجرای صحیح تمرکز کن.</li>
+        <li><b>هفته ۵ تا ۸:</b> حرکات را کنترل‌شده‌تر اجرا کن؛ اگر آسان شد، تکرار یا مقاومت را زیاد کن.</li>
+        <li><b>هفته ۹ تا ۱۲:</b> در صورت آمادگی، از کش ورزشی یا دمبل سنگین‌تر استفاده کن.</li>
+      </ul>
+    </details>
+    <details><summary>💚 توصیه‌های پایانی</summary>
+      <ul>
+        <li>بین دو جلسه تمرینی به بدن فرصت ریکاوری بده.</li>
+        <li>خواب کافی، آب‌رسانی مناسب و تغذیه متعادل را جدی بگیر.</li>
+        <li>دریافت پروتئین کافی به بازسازی و رشد عضلات کمک می‌کند.</li>
+        <li>در روزهای استراحت، پیاده‌روی سبک می‌تواند مفید باشد.</li>
+        <li>در صورت درد تیز، سرگیجه یا تنگی نفس غیرعادی، تمرین را متوقف کن.</li>
+      </ul>
+      <p class="goal-line">🎯 هدف اصلی: پیشرفت تدریجی و ساختن یک روتین ورزشی پایدار. استمرار مهم‌تر از تمرین سنگین است!</p>
+    </details>
+  </div>
+
+  <footer class="app-footer">با عشق ساخته شده 💕 برای قوی‌ترین آدم دنیا</footer>
+</section>
+
+<!-- ===== صفحه ماه ===== -->
+<section id="screen-month" class="screen hidden">
+  <header class="topbar">
+    <button class="btn-back" data-goto="home">→ بازگشت</button>
+    <button class="btn-warm" data-warmup>🔥 گرم کردن</button>
+  </header>
+  <div id="monthBanner" class="banner hidden"></div>
+  <h2 class="page-title" id="monthTitle">—</h2>
+  <div class="progress-wrap"><div class="progress-bar" id="monthProgress"></div></div>
+  <p class="progress-label" id="monthLabel">—</p>
+  <div class="sessions" id="sessionList"></div>
+</section>
+
+<!-- ===== صفحه گرم‌کردن ===== -->
+<section id="screen-warmup" class="screen hidden">
+  <header class="topbar">
+    <button class="btn-back" id="warmupBack">→ بازگشت</button>
+    <span class="warm-title">🔥 گرم کردن (۷ دقیقه)</span>
+  </header>
+  <p class="warm-hint">قبل از هر جلسه حتماً گرم کنی، بدن آماده‌ست 💃</p>
+  <div class="ex-list" id="warmupList"></div>
+  <div class="bottom-bar"><button class="btn-neon big" id="startWorkoutBtn">شروع تمرین 💪</button></div>
+</section>
+
+<!-- ===== صفحه تمرین روز ===== -->
+<section id="screen-day" class="screen hidden">
+  <header class="topbar">
+    <button class="btn-back" data-goto="month">→ بازگشت</button>
+    <button class="btn-warm" data-warmup>🔥 گرم کردن</button>
+  </header>
+  <div class="day-head neon-frame" id="dayHead"></div>
+  <div class="ex-list" id="exerciseList"></div>
+  <div class="bottom-bar"><button class="btn-neon big" id="finishBtn" disabled>پایان تمرین ✅</button></div>
+</section>
+
+<!-- ===== شمارش معکوس ===== -->
+<div id="countdown" class="overlay hidden">
+  <div class="cd-inner">
+    <div class="cd-num" id="cdNum">۱۰</div>
+    <div class="cd-text" id="cdText">نفس بگیر... 🌬️</div>
+  </div>
 </div>
 
-<!-- صفحه اصلی: انتخاب ماه -->
-<section id="homeScreen">
-  <h2 class="section-title">ماه‌های برنامه</h2>
-
-  <button class="month-card" id="month1Btn">
-    <div class="month-icon">🗓️</div>
-    <div class="month-info">
-      <h3>ماه اول</h3>
-      <p>هفته ۱ تا ۴ — یادگیری فرم صحیح حرکات</p>
-    </div>
-    <span class="arrow">‹</span>
-  </button>
-
-  <div class="month-card locked">
-    <div class="month-icon">🔒</div>
-    <div class="month-info">
-      <h3>ماه دوم</h3>
-      <p>هفته ۵ تا ۸ — به‌تدریج به تعداد ست‌ها برس</p>
-    </div>
+<!-- ===== مودال ===== -->
+<div id="modal" class="overlay hidden">
+  <div class="modal-card neon-frame">
+    <div class="modal-emoji" id="modalEmoji">🎉</div>
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody"></div>
+    <div class="modal-btns" id="modalBtns"></div>
   </div>
+</div>
 
-  <div class="month-card locked">
-    <div class="month-icon">🔒</div>
-    <div class="month-info">
-      <h3>ماه سوم</h3>
-      <p>هفته ۹ تا ۱۲ — افزایش مقاومت تدریجی</p>
-    </div>
-  </div>
-
-  <div class="tips-card">
-    <h4>🏠 تجهیزات موردنیاز</h4>
-    <ul>
-      <li>دو دمبل ۱.۵ کیلویی</li>
-      <li>دو دمبل ۳ کیلویی</li>
-      <li>زیرانداز</li>
-      <li>یک صندلی یا مبل محکم</li>
-    </ul>
-  </div>
-</section>
-
-<!-- صفحه ماه اول: لیست روزها -->
-<section id="monthScreen" class="hidden">
-  <button class="back-btn" id="backToHome">→ بازگشت</button>
-  <h2 class="section-title">ماه اول — روزهای تمرین</h2>
-
-  <div class="days-list" id="daysList"></div>
-
-  <div class="warmup-card">
-    <h4>🔥 گرم کردن پیش از هر جلسه (۷ دقیقه)</h4>
-    <div id="warmupList"></div>
-    <p class="note">گرم کردن نباید باعث خستگی شود؛ هدف فقط آماده کردن بدن است.</p>
-  </div>
-</section>
-
-<!-- صفحه روز: تمرین روز -->
-<section id="dayScreen" class="hidden">
-  <button class="back-btn" id="backToMonth">→ بازگشت به روزها</button>
-  <h2 class="section-title" id="dayTitle"></h2>
-  <p class="day-subtitle" id="daySubtitle"></p>
-
-  <div class="exercise-list" id="exerciseList"></div>
-
-  <div class="rest-card">
-    <h4>⏱️ استراحت و شدت</h4>
-    <ul>
-      <li>استراحت بین ست‌ها: ۶۰ تا ۹۰ ثانیه</li>
-      <li>در پایان هر ست هنوز ۲ تا ۳ تکرار دیگر باید ممکن باشد</li>
-      <li>زمان تقریبی هر جلسه: ۴۰ تا ۶۰ دقیقه</li>
-    </ul>
-  </div>
-
-  <div class="cooldown-card">
-    <h4>🧊 سرد کردن پس از تمرین</h4>
-    <p>حدود ۳ تا ۵ دقیقه راه رفتن آرام و سپس کشش ملایم (هر کشش ۱۵ تا ۲۰ ثانیه).</p>
-  </div>
-</section>
-
-<!-- دکمه نصب روی گوشی -->
-<button id="installBtn" class="install-btn hidden">📲 نصب روی گوشی</button>
-
-<!-- فوتر -->
-<footer class="app-footer">
-  <p>برای تغییرات بدنی عجله نکن؛ <b>استمرار</b> مهم‌تر از تمرین سنگین است. ❤️</p>
-</footer>
+<div id="confetti" aria-hidden="true"></div>
+<div id="toast" class="toast hidden"></div>
 
 <script src="app.js"></script>
 </body>
