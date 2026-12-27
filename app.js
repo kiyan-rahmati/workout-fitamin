@@ -868,5 +868,100 @@ if (installBtn) {
   };
 }
 
+/* ===== اعلان‌های تمرین (روز تمرین + شب قبل) ===== */
+const NOTIF_KEY = 'fit_notif_v1';
+let notifState = (() => {
+  try { return JSON.parse(localStorage.getItem(NOTIF_KEY)) || {}; } catch (e) { return {}; }
+})();
+const saveNotif = () => localStorage.setItem(NOTIF_KEY, JSON.stringify(notifState));
+let notifTimers = [];
+
+function clearNotifTimers() { notifTimers.forEach(clearTimeout); notifTimers = []; }
+
+function fireNotif(title, body, tag) {
+  try {
+    new Notification(title, {
+      body, tag, dir: 'rtl', lang: 'fa',
+      icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
+    });
+  } catch (e) {}
+}
+
+function upcomingSessions(days) {
+  const limit = Date.now() + days * 864e5;
+  const list = [];
+  for (let i = 0; i < 3; i++) monthInfo(i).allSessions.forEach(s => {
+    if (s.key >= TODAY_KEY && !store.done[s.key]) list.push(s);
+  });
+  list.sort((a, b) => a.key.localeCompare(b.key));
+  return list.filter(s => new Date(s.key + 'T23:59:59').getTime() <= limit);
+}
+
+function scheduleNotifications() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  clearNotifTimers();
+  const now = Date.now();
+  // حداکثر ۲۴ روز جلوتر (محدودیت setTimeout) — در هر بازدید دوباره برنامه‌ریزی می‌شه
+  upcomingSessions(23).forEach(s => {
+    // یادآور شب قبل ساعت ۲۰
+    const eve = new Date(s.key + 'T00:00:00');
+    eve.setDate(eve.getDate() - 1); eve.setHours(20, 0, 0, 0);
+    const tEve = eve.getTime() - now;
+    if (tEve > 0) notifTimers.push(setTimeout(() => {
+      if (!store.done[s.key]) fireNotif('فردا جلسه تمرین داری 🗓️', 'شب خوب بخواب تا فردا پر انرژی باشی 😴💕', 'eve-' + s.key);
+    }, tEve));
+    // اعلان روز تمرین ساعت ۱۰
+    const day = new Date(s.key + 'T00:00:00'); day.setHours(10, 0, 0, 0);
+    const tDay = day.getTime() - now;
+    if (tDay > 0) notifTimers.push(setTimeout(() => {
+      if (!store.done[s.key]) fireNotif('امروز جلسه تمرین داری! 💪', `${s.weekday} ${FA(s.day)} — برنامه رو باز کن، منتظرتم! ❤️`, 'day-' + s.key);
+    }, tDay));
+  });
+}
+
+function notifyTodayIfDue() {
+  if (!('Notification' in window) || Notification.permission !== 'granted') return;
+  const todays = [];
+  for (let i = 0; i < 3; i++) monthInfo(i).allSessions.forEach(s => { if (s.key === TODAY_KEY) todays.push(s); });
+  if (!todays.length || store.done[TODAY_KEY] || notifState.today === TODAY_KEY) return;
+  const h = NOW.getHours();
+  if (h >= 9) {
+    fireNotif('امروز جلسه تمرین داری! 💪', 'روز تمرینته — برو ترکونش عزیزم! 🔥', 'today-' + TODAY_KEY);
+    notifState.today = TODAY_KEY; saveNotif();
+  }
+}
+
+const notifyBtn = document.getElementById('notifyBtn');
+const notifyHint = document.getElementById('notifyHint');
+function updateNotifyBtn() {
+  if (!notifyBtn) return;
+  if (!('Notification' in window)) { notifyBtn.classList.add('hidden'); return; }
+  if (Notification.permission === 'granted') {
+    notifyBtn.textContent = '🔔 اعلان تمرین فعاله ✅';
+    notifyBtn.disabled = true;
+    notifyBtn.style.opacity = '.7';
+    notifyHint.classList.remove('hidden');
+    scheduleNotifications();
+    notifyTodayIfDue();
+  } else if (Notification.permission === 'default') {
+    notifyBtn.classList.remove('hidden');
+  } else {
+    notifyBtn.classList.add('hidden');
+  }
+}
+if (notifyBtn) notifyBtn.onclick = () => {
+  Notification.requestPermission().then(p => {
+    if (p === 'granted') {
+      updateNotifyBtn();
+      toast('عالی! دیگه تمرینت یادت نمیره 🔔');
+    } else toast('اجازه اعلان داده نشد 😔');
+  });
+};
+// به‌روزرسانی وقتی به تب برمی‌گردد
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) { notifyTodayIfDue(); scheduleNotifications(); }
+});
+
 /* ===== شروع ===== */
+updateNotifyBtn();
 show('welcome');

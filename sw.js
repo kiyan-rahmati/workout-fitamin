@@ -1,12 +1,11 @@
 /* Service Worker — کش کردن اسکلیت اپ برای باز شدن سریع و آفلاین */
-const CACHE = "fitness-app-v4";
+const CACHE = "fitness-app-v5";
 const SHELL = [
   "./",
   "index.html",
   "style.css",
   "app.js",
   "manifest.json",
-  "assets/hero.jpg",
   "icons/icon-192.png",
   "icons/icon-512.png",
   "icons/maskable-512.png",
